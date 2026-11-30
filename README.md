@@ -211,7 +211,7 @@ Failed checks (2):
       → output alignment with user intent is weak
 ```
 
-Failure patterns are tagged `[retryable]` or `[structural]`. Retryable failures can be automatically recovered in production using [create_health_check()](https://github.com/kiyoshisasano/agent-failure-debugger#self-healing-agent-langgraph). Structural failures require prompt or configuration changes.
+Failure patterns are tagged `[retryable]` or `[structural]`. Retryable failures can be retried in production using [create_health_check()](https://github.com/kiyoshisasano/agent-failure-debugger#self-healing-agent-langgraph); a retry re-runs tool calls, so use it only with tools that are safe to call twice. Structural failures require prompt or configuration changes.
 
 ---
 
@@ -234,7 +234,7 @@ Recommendations for stable CI:
 |---|---|
 | [agent-failure-debugger](https://github.com/kiyoshisasano/agent-failure-debugger) | Diagnosis engine (this plugin wraps it) |
 | [llm-failure-atlas](https://github.com/kiyoshisasano/llm-failure-atlas) | Failure patterns, signals, matcher |
-| [create_health_check()](https://github.com/kiyoshisasano/agent-failure-debugger#self-healing-agent-langgraph) | Runtime self-healing (complementary to CI) |
+| [create_health_check()](https://github.com/kiyoshisasano/agent-failure-debugger#self-healing-agent-langgraph) | Runtime retry with diagnosis feedback (complementary to CI) |
 
 **CI detects. Production heals.** Use pytest-agent-health to catch failures in CI, and create_health_check() to automatically recover in production.
 
