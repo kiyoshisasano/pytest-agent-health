@@ -238,7 +238,7 @@ Recommendations for stable CI:
 | [llm-failure-atlas](https://github.com/kiyoshisasano/llm-failure-atlas) | Failure patterns, signals, matcher |
 | [create_health_check()](https://github.com/kiyoshisasano/agent-failure-debugger#self-healing-agent-langgraph) | Runtime retry with diagnosis feedback (complementary to CI) |
 
-**CI detects. Production heals.** Use pytest-agent-health to catch failures in CI, and create_health_check() to automatically recover in production.
+**CI detection and runtime repair support.** Use pytest-agent-health to detect failures and regressions in CI, and create_health_check() to enable diagnosis-driven retries during agent execution.
 
 ---
 
