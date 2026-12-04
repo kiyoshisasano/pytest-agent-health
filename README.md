@@ -19,7 +19,7 @@ def test_agent_answers_correctly(agent_health):
 
 ## The Problem
 
-Traditional tests can't catch silent agent failures:
+Conventional output-level assertions can miss failures in agent execution:
 
 ```python
 def test_agent():
@@ -32,6 +32,8 @@ The agent produced a response, so assertions pass. But it never actually booked 
 Worse: the agent worked yesterday but silently broke today. The same test passes both times because `assert response is not None` doesn't check behavior — only existence.
 
 pytest-agent-health solves both problems: it detects silent failures by analyzing execution traces, and it catches regressions by comparing against previous CI runs.
+
+The plugin complements task-specific assertions by adding trace-based failure diagnosis, execution quality assessment, and regression detection to existing pytest workflows. Teams can combine these capabilities with domain-specific checks for correctness.
 
 ---
 
